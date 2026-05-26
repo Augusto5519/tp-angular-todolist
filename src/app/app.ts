@@ -1,12 +1,15 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { TodoStatsComponent } from './components/todo-stats/todo-stats';
+import { Component } from '@angular/core';
+import { TodoFormComponent } from './components/todo-form/todo-form';
+import { TodoListComponent } from './components/todo-list/todo-list';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [TodoFormComponent, TodoListComponent, TodoStatsComponent], 
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('todo-list-app');
+  title = 'todo-list-app';
 }

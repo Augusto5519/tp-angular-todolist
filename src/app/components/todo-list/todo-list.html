@@ -1,0 +1,36 @@
+<div class="space-y-3 mt-6">
+  @for (tarea of todoService.tareas; track tarea.id) {
+    <div class="flex items-center justify-between bg-gray-700 p-4 rounded-lg border-l-4 transition-all duration-200"
+         [ngClass]="tarea.completada ? 'border-green-500 opacity-60' : 'border-indigo-500'">
+      
+      <div class="flex items-center gap-4">
+        <input type="checkbox" 
+               [checked]="tarea.completada"
+               (change)="todoService.marcarCompletada(tarea.id)"
+               class="w-5 h-5 text-indigo-600 rounded cursor-pointer">
+        
+        <div>
+          <p class="text-lg font-medium" 
+             [ngClass]="{'line-through text-gray-400': tarea.completada, 'text-white': !tarea.completada}">
+            {{ tarea.titulo }}
+          </p>
+          <p class="text-xs text-gray-400 mt-1">
+            {{ tarea.fechaCreacion | date:'dd/MM/yy, h:mm a' }}
+          </p>
+        </div>
+      </div>
+
+      <button (click)="todoService.eliminarTarea(tarea.id)"
+              class="text-red-400 hover:text-red-300 hover:bg-red-900/30 p-2 rounded-lg transition-colors cursor-pointer"
+              title="Eliminar tarea">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </button>
+    </div>
+  } @empty {
+    <div class="text-center text-gray-400 py-6 border-2 border-dashed border-gray-600 rounded-lg">
+      No hay tareas pendientes. ¡Agrega una arriba para empezar!
+    </div>
+  }
+</div>

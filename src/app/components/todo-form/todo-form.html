@@ -1,0 +1,14 @@
+<div class="mb-6 flex gap-3">
+<input 
+    type="text" 
+    [(ngModel)]="nuevaTareaTitulo" 
+    (keyup.enter)="agregar()"
+    placeholder="¿Qué necesitas hacer hoy?" 
+    class="flex-1 bg-gray-700 text-white placeholder-gray-400 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 border border-gray-600"
+>
+<button 
+    (click)="agregar()"
+    class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition-colors duration-200 shadow-lg">
+    Agregar
+</button>
+</div>
